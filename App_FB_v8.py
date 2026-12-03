@@ -811,6 +811,13 @@ def _valor_por_cupo_actual(prestamos_df, pagos_df, parametros_df, integrantes_df
     total_desembolsado = float(prestamos_df.get("monto", pd.Series(dtype=float)).sum()) if not prestamos_df.empty else 0.0
     intereses_cobrados = float(pagos_df.get("interes_aplicado", pd.Series(dtype=float)).sum()) if not pagos_df.empty else 0.0
     capital_recuperado = float(pagos_df.get("capital_aplicado", pd.Series(dtype=float)).sum()) if not pagos_df.empty else 0.0
+
+    moras_cobradas = float(
+        pagos_df.get(
+            "mora_aplicada",
+            pd.Series(dtype=float)
+        ).sum()
+    ) if not pagos_df.empty else 0.0
     aportes_cobrados = float(aportes_pagos_df.get("monto_pagado", pd.Series(dtype=float)).sum()) if (aportes_pagos_df is not None and not aportes_pagos_df.empty) else 0.0
 
     gastos_total = 0.0
@@ -838,7 +845,7 @@ def _valor_por_cupo_actual(prestamos_df, pagos_df, parametros_df, integrantes_df
         except Exception:
             pagos_a_inversionista = 0.0
 
-    caja_actual = capital_inicial - total_desembolsado + (intereses_cobrados + capital_recuperado + aportes_cobrados) - pagos_a_inversionista - gastos_total
+    caja_actual = capital_inicial - total_desembolsado + (intereses_cobrados + capital_recuperado + moras_cobradas + aportes_cobrados) - pagos_a_inversionista - gastos_total
     saldo_capital_total = float(prestamos_df.get("saldo_capital", pd.Series(dtype=float)).sum()) if not prestamos_df.empty else 0.0
     total_fondo = caja_actual + saldo_capital_total
 
