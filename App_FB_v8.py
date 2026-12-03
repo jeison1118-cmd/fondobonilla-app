@@ -1049,6 +1049,7 @@ if sel == TABS[0]:
         saldo_capital_total = float(prestamos_df.get("saldo_capital", pd.Series(dtype=float)).sum()) if not prestamos_df.empty else 0.0
         intereses_cobrados = float(pagos_df.get("interes_aplicado", pd.Series(dtype=float)).sum()) if not pagos_df.empty else 0.0
         capital_recuperado = float(pagos_df.get("capital_aplicado", pd.Series(dtype=float)).sum()) if not pagos_df.empty else 0.0
+        moras_cobradas = float(pagos_df.get("mora_aplicada",pd.Series(dtype=float)).sum()) if not pagos_df.empty else 0.0
         aportes_cobrados = float(aportes_pagos_df["monto_pagado"].sum()) if (aportes_pagos_df is not None and not aportes_pagos_df.empty) else 0.0
 
         gastos_total = 0.0
@@ -1085,7 +1086,7 @@ if sel == TABS[0]:
             except:
                 gastos_total = 0.0
 
-        caja_actual = capital_inicial - total_desembolsado + (intereses_cobrados + capital_recuperado + aportes_cobrados) - pagos_a_inversionista - gastos_total
+        caja_actual = capital_inicial - total_desembolsado + (intereses_cobrados + capital_recuperado + moras_cobradas + aportes_cobrados) - pagos_a_inversionista - gastos_total
         total_prestado = saldo_capital_total
         total_fondo = caja_actual + total_prestado
 
